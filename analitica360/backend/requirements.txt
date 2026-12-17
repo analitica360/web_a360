@@ -4,3 +4,4 @@ gunicorn
 bcrypt
 psycopg[binary]
 python-dotenv
+PyJWT
