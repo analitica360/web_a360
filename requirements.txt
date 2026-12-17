@@ -1,0 +1,8 @@
+flask
+flask-cors
+gunicorn
+bcrypt
+psycopg[binary]
+python-dotenv
+PyJWT
+Flask-Limiter
