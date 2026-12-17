@@ -23,7 +23,7 @@ async function cargarPortafolio() {
       </article>
     `).join("");
   } catch (e) {
-    contenedor.innerHTML = "<p>No se pudieron cargar los proyectos en este momento. Intenta más tarde.</p>";
+        contenedor.innerHTML = `<p>ERROR: ${escapeHtml(e.message)} | URL: ${escapeHtml(String(API_BASE_URL))}</p>`;
   }
 }
 
