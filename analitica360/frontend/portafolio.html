@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio — Analitica360</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-a.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><img src="assets/logo-a.svg" alt="Analitica360" /><span>Analitica360</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="portafolio.html" class="active">Portafolio</a>
+        <a href="diagnostico.html" class="btn btn-primary" style="color:#fff;">Diagnosticar mi proyecto</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn">Menú</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Inicio</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="diagnostico.html">Diagnosticar mi proyecto</a>
+      <a href="privacidad.html">Aviso de Privacidad</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <span class="eyebrow">Nuestro trabajo</span>
+        <h1 class="section-title">Portafolio de proyectos</h1>
+        <p class="section-sub">Sitios desarrollados con enfoque en velocidad, claridad y resultados.</p>
+        <div class="grid grid-2" id="listaProyectos">
+          <p style="color:var(--muted);">Cargando proyectos...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© 2026 Analitica360 · Culiacán, Sinaloa</span>
+      <a href="privacidad.html">Aviso de Privacidad</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/portafolio.js"></script>
+</body>
+</html>

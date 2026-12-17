@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico de proyecto — Analitica360</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-a.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><img src="assets/logo-a.svg" alt="Analitica360" /><span>Analitica360</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="portafolio.html">Portafolio</a>
+        <a href="diagnostico.html" class="active">Diagnóstico</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn">Menú</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Inicio</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="diagnostico.html">Diagnóstico</a>
+      <a href="privacidad.html">Aviso de Privacidad</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="form-card">
+          <span class="eyebrow">Diagnóstico rápido</span>
+          <h1 class="section-title">Cuéntanos qué necesita tu web</h1>
+          <p class="section-sub" style="margin-bottom:20px;">Te toma menos de 2 minutos. Así te cotizamos exactamente lo que ocupas.</p>
+
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+          <form id="encuestaForm" novalidate>
+            <!-- Honeypot anti-spam oculto -->
+            <input type="text" name="website_confirm" class="honeypot" tabindex="-1" autocomplete="off" />
+
+            <!-- Paso 1: Objetivo y funciones -->
+            <div class="step active" data-step="1">
+              <div class="field">
+                <label for="tipo_proyecto">¿Qué tipo de página necesitas? *</label>
+                <select id="tipo_proyecto" required>
+                  <option value="">Selecciona una opción...</option>
+                  <option value="Sitio informativo">Sitio informativo para mi negocio</option>
+                  <option value="Catálogo WhatsApp">Catálogo con pedidos a WhatsApp</option>
+                  <option value="Tienda en línea">Tienda en línea con pagos</option>
+                  <option value="Landing page">Landing page para anuncios / promoción</option>
+                  <option value="Otro">Otro / No estoy seguro</option>
+                </select>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="requiere_whatsapp" checked />
+                <span>Quiero un botón que redirija directo a mi <strong>WhatsApp</strong></span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="requiere_pagos" />
+                <span>Necesito recibir <strong>pagos en línea</strong> (tarjeta / transferencia)</span>
+              </label>
+              <div class="form-nav">
+                <span></span>
+                <button type="button" class="btn btn-primary" onclick="irPaso(2)">Siguiente</button>
+              </div>
+            </div>
+
+            <!-- Paso 2: Alcance y tiempos -->
+            <div class="step" data-step="2">
+              <div class="field">
+                <label for="tiene_dominio_logo">¿Ya tienes dominio o logotipo?</label>
+                <select id="tiene_dominio_logo">
+                  <option value="No">No, aún no tengo</option>
+                  <option value="Solo logo">Solo tengo logotipo</option>
+                  <option value="Solo dominio">Solo tengo dominio (.com / .mx)</option>
+                  <option value="Si">Sí, tengo ambos</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="secciones_estimadas">¿Cuántas secciones imaginas?</label>
+                <select id="secciones_estimadas">
+                  <option value="1 (One page)">1 sola página (One page)</option>
+                  <option value="2-4">2 a 4 secciones</option>
+                  <option value="5 o más">5 o más secciones</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="plazo_deseado">¿Para cuándo la necesitas?</label>
+                <select id="plazo_deseado">
+                  <option value="Urgente (1-2 semanas)">Urgente (1 a 2 semanas)</option>
+                  <option value="1 mes">Aproximadamente en 1 mes</option>
+                  <option value="Sin prisa">Sin prisa, solo estoy cotizando</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="presupuesto_aprox">Presupuesto aproximado (opcional)</label>
+                <select id="presupuesto_aprox">
+                  <option value="">Prefiero no decirlo aún</option>
+                  <option value="Menos de $5,000 MXN">Menos de $5,000 MXN</option>
+                  <option value="$5,000 - $10,000 MXN">$5,000 a $10,000 MXN</option>
+                  <option value="Más de $10,000 MXN">Más de $10,000 MXN</option>
+                </select>
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-outline" onclick="irPaso(1)">Anterior</button>
+                <button type="button" class="btn btn-primary" onclick="irPaso(3)">Siguiente</button>
+              </div>
+            </div>
+
+            <!-- Paso 3: Contacto -->
+            <div class="step" data-step="3">
+              <div class="field">
+                <label for="nombre_cliente">Tu nombre *</label>
+                <input type="text" id="nombre_cliente" required placeholder="Ej. Carlos Mendoza" />
+              </div>
+              <div class="field">
+                <label for="negocio">Nombre de tu negocio o emprendimiento</label>
+                <input type="text" id="negocio" placeholder="Ej. Café del Centro" />
+              </div>
+              <div class="field">
+                <label for="telefono_whatsapp">WhatsApp (10 dígitos) *</label>
+                <input type="tel" id="telefono_whatsapp" required placeholder="Ej. 6671234567" />
+              </div>
+              <div class="field">
+                <label for="correo">Correo electrónico (opcional)</label>
+                <input type="email" id="correo" placeholder="correo@tunegocio.com" />
+              </div>
+              <div class="field">
+                <label for="notas_adicionales">¿Algo más que debamos saber?</label>
+                <textarea id="notas_adicionales" rows="3" placeholder="Ej. ejemplos de páginas que te gusten..."></textarea>
+              </div>
+              <p style="font-size:0.82rem; color:var(--muted);">Al enviar aceptas nuestro <a href="privacidad.html" target="_blank">Aviso de Privacidad</a>.</p>
+              <div class="form-nav">
+                <button type="button" class="btn btn-outline" onclick="irPaso(2)">Anterior</button>
+                <button type="submit" class="btn btn-primary" id="btnEnviar">Enviar diagnóstico</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="mensajeForm"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/diagnostico.js"></script>
+</body>
+</html>
