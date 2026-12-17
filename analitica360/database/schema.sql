@@ -60,7 +60,7 @@ INSERT INTO proyectos (titulo, categoria, descripcion, sitio_url, imagen_url, de
 VALUES (
     'Lust Healthy',
     'Sitio Web',
-    '[AQUI_BREVE_DESCRIPCION_DE_LUSTHEALTHY]',
+    'Tienda en línea de productos saludables diseñada para carga rápida, navegación intuitiva en celular y un proceso de compra sin fricciones.',
     'https://lusthealthy.com',
     NULL,
     TRUE,
